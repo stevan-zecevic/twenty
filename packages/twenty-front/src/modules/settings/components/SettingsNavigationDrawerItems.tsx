@@ -102,7 +102,13 @@ export const SettingsNavigationDrawerItems = () => {
 
   return (
     <StyledSectionsContainer>
-      {settingsNavigationItems.map((section) => {
+      {settingsNavigationItems.map((navigationSection) => {
+        const section = {
+          ...navigationSection,
+          items: navigationSection.items.filter(
+            (item) => !item.isHiddenInDrawer,
+          ),
+        };
         const allItemsHidden = section.items.every((item) => item.isHidden);
         if (allItemsHidden) {
           return null;

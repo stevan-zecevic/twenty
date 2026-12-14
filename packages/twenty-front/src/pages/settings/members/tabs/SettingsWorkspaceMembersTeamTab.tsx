@@ -178,6 +178,7 @@ export const SettingsWorkspaceMembersTeamTab = () => {
       <Section.Root>
         <Section.Header
           title={t(MANAGE_MEMBERS_SECTION.label)}
+          size="lg"
           description={t`Manage the members of your workspace here`}
         />
         <StyledSearchContainer>

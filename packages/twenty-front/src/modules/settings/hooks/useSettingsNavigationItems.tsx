@@ -48,6 +48,7 @@ export type SettingsNavigationItem = {
   indentationLevel?: NavigationDrawerItemIndentationLevel;
   matchSubPages?: boolean;
   isHidden?: boolean;
+  isHiddenInDrawer?: boolean;
   subItems?: SettingsNavigationItem[];
   modifier?: NavigationDrawerItemModifier;
 };
@@ -114,7 +115,7 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           isHidden: !permissionFlagMap[PermissionFlagType.LAYOUTS],
         },
         {
-          label: t(SETTINGS_MEMBERS_PAGE.label),
+          label: t`Team members`,
           path: SETTINGS_MEMBERS_PAGE.path,
           Icon: SETTINGS_MEMBERS_PAGE.Icon,
           isHidden: !permissionFlagMap[PermissionFlagType.WORKSPACE_MEMBERS],
@@ -130,6 +131,8 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           label: t(SETTINGS_DEVELOPERS_PAGE.label),
           path: SETTINGS_DEVELOPERS_PAGE.path,
           Icon: SETTINGS_DEVELOPERS_PAGE.Icon,
+          // Not isHidden, which would also drop the page from settings search
+          isHiddenInDrawer: true,
           isHidden:
             !permissionFlagMap[PermissionFlagType.API_KEYS_AND_WEBHOOKS],
         },
@@ -144,6 +147,7 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           label: t(SETTINGS_APPLICATIONS_PAGE.label),
           path: SETTINGS_APPLICATIONS_PAGE.path,
           Icon: SETTINGS_APPLICATIONS_PAGE.Icon,
+          isHiddenInDrawer: true,
           isHidden: !permissionFlagMap[PermissionFlagType.APPLICATIONS],
         },
         {
