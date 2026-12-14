@@ -115,7 +115,7 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           isHidden: !permissionFlagMap[PermissionFlagType.LAYOUTS],
         },
         {
-          label: t`Crew`,
+          label: t`Team members`,
           path: SETTINGS_MEMBERS_PAGE.path,
           Icon: SETTINGS_MEMBERS_PAGE.Icon,
           isHidden: !permissionFlagMap[PermissionFlagType.WORKSPACE_MEMBERS],
