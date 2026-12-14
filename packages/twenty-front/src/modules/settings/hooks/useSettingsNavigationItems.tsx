@@ -115,7 +115,7 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           isHidden: !permissionFlagMap[PermissionFlagType.LAYOUTS],
         },
         {
-          label: t`People`,
+          label: t`Crew`,
           path: SETTINGS_MEMBERS_PAGE.path,
           Icon: SETTINGS_MEMBERS_PAGE.Icon,
           isHidden: !permissionFlagMap[PermissionFlagType.WORKSPACE_MEMBERS],
@@ -147,6 +147,7 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
           label: t(SETTINGS_APPLICATIONS_PAGE.label),
           path: SETTINGS_APPLICATIONS_PAGE.path,
           Icon: SETTINGS_APPLICATIONS_PAGE.Icon,
+          isHiddenInDrawer: true,
           isHidden: !permissionFlagMap[PermissionFlagType.APPLICATIONS],
         },
         {
