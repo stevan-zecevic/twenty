@@ -5,6 +5,7 @@ import { PinnedCommandMenuItemButtons } from '@/command-menu-item/display/compon
 import { CommandMenuItemEditButton } from '@/command-menu-item/edit/components/CommandMenuItemEditButton';
 import { contextStoreCurrentObjectMetadataItemIdComponentState } from '@/context-store/states/contextStoreCurrentObjectMetadataItemIdComponentState';
 import { isLayoutCustomizationModeEnabledState } from '@/layout-customization/states/isLayoutCustomizationModeEnabledState';
+import { CompareCompaniesButton } from '@/object-record/record-compare/components/CompareCompaniesButton';
 import { useWorkspaceSurface } from '@/ui/layout/hooks/useWorkspaceSurface';
 import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateValue';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
@@ -33,6 +34,9 @@ export const RecordIndexCommandMenu = () => {
         isInPreviewMode={isLayoutCustomizationModeEnabled && !isInSidePanel}
       >
         <PinnedCommandMenuItemButtons />
+        {!(isLayoutCustomizationModeEnabled && !isInSidePanel) && (
+          <CompareCompaniesButton />
+        )}
       </CommandMenuContextProvider>
       <CommandMenuContextProvider
         displayType="dropdownItem"

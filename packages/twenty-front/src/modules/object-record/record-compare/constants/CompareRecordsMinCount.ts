@@ -1,0 +1,1 @@
+export const COMPARE_RECORDS_MIN_COUNT = 2;
