@@ -1,6 +1,7 @@
 import { CommandMenuDropdownAtCursor } from '@/command-menu-item/components/CommandMenuDropdownAtCursor';
 import { CommandMenuContext } from '@/command-menu-item/contexts/CommandMenuContext';
 import { CommandMenuItemRenderer } from '@/command-menu-item/display/components/CommandMenuItemRenderer';
+import { CompareCompaniesDropdownActionItem } from '@/object-record/record-compare/components/CompareCompaniesDropdownActionItem';
 import { useSidePanelMenu } from '@/side-panel/hooks/useSidePanelMenu';
 import { useWorkspaceSurface } from '@/ui/layout/hooks/useWorkspaceSurface';
 import { useLingui } from '@lingui/react/macro';
@@ -28,6 +29,7 @@ export const RecordIndexCommandMenuDropdown = () => {
       {recordIndexCommandMenuItems.map((item) => (
         <CommandMenuItemRenderer item={item} key={item.id} />
       ))}
+      <CompareCompaniesDropdownActionItem />
       {shouldShowMoreActions && (
         <Dropdown.ActionItem
           startIcon={<IconLayoutSidebarRightExpand />}

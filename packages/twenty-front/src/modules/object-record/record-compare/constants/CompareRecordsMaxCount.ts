@@ -1,0 +1,1 @@
+export const COMPARE_RECORDS_MAX_COUNT = 4;
