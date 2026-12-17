@@ -9,7 +9,7 @@ import { useAtomComponentSelectorValue } from '@/ui/utilities/state/jotai/hooks/
 import { useAtomComponentStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomComponentStateValue';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { useStore } from 'jotai';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { StandardObjectNameSingular } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
@@ -31,7 +31,7 @@ export const CompareCompaniesPreviewEffect = () => {
     : undefined;
 
   const store = useStore();
-  const hasAppliedRef = useRef(false);
+  const [hasAppliedPreview, setHasAppliedPreview] = useState(false);
 
   const contextStoreCurrentObjectMetadataItemId = useAtomComponentStateValue(
     contextStoreCurrentObjectMetadataItemIdComponentState,
@@ -58,7 +58,7 @@ export const CompareCompaniesPreviewEffect = () => {
 
   useEffect(() => {
     if (
-      hasAppliedRef.current ||
+      hasAppliedPreview ||
       !isCompanyIndex ||
       !isDefined(selectionCount) ||
       displayedRecordIds.length < selectionCount
@@ -66,7 +66,7 @@ export const CompareCompaniesPreviewEffect = () => {
       return;
     }
 
-    hasAppliedRef.current = true;
+    setHasAppliedPreview(true);
 
     for (const recordId of displayedRecordIds.slice(0, selectionCount)) {
       store.set(isRecordSelectedFamilyState(recordId), true);
@@ -78,6 +78,7 @@ export const CompareCompaniesPreviewEffect = () => {
   }, [
     comparePreview,
     displayedRecordIds,
+    hasAppliedPreview,
     isCompanyIndex,
     isRecordSelectedFamilyState,
     openCompareCompaniesDialog,

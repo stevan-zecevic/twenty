@@ -130,14 +130,16 @@ export const CompareCompaniesDialog = ({
   const { t, i18n } = useLingui();
   const toggleId = useId();
 
-  const isOpen = useAtomStateValue(isCompareCompaniesDialogOpenState);
+  const isCompareCompaniesDialogOpen = useAtomStateValue(
+    isCompareCompaniesDialogOpenState,
+  );
   const { closeCompareCompaniesDialog } = useCompareCompaniesDialog();
 
   const [isDifferencesOnly, setIsDifferencesOnly] = useState(false);
 
   const { records } = useCompareCompaniesRecords({
     selectedRecordIds,
-    skip: !isOpen,
+    skip: !isCompareCompaniesDialogOpen,
   });
 
   const fields = COMPARE_COMPANIES_FIELDS.flatMap((field) => {
@@ -160,7 +162,7 @@ export const CompareCompaniesDialog = ({
 
   return (
     <Dialog.Root
-      open={isOpen}
+      open={isCompareCompaniesDialogOpen}
       onOpenChange={(nextIsOpen) => {
         if (!nextIsOpen) {
           closeCompareCompaniesDialog();
