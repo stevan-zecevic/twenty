@@ -1,1 +1,6 @@
-export type CompareFieldKind = 'domain' | 'number' | 'currency' | 'city' | 'text';
+export type CompareFieldKind =
+  | 'domain'
+  | 'number'
+  | 'currency'
+  | 'city'
+  | 'text';

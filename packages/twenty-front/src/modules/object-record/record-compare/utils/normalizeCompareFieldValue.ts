@@ -65,8 +65,7 @@ const normalizeCurrency = (value: unknown): string | null => {
 };
 
 const normalizeCity = (value: unknown): string | null =>
-  normalizeText(getObjectProperty(value, 'addressCity'))?.toLowerCase() ??
-  null;
+  normalizeText(getObjectProperty(value, 'addressCity'))?.toLowerCase() ?? null;
 
 // Returns a comparable string for a field value, or null when the value is
 // missing. Zero stays a value ("0"), it is never treated as missing.

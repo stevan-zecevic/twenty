@@ -117,16 +117,18 @@ describe('normalizeCompareFieldValue', () => {
     it('should keep long strings whole', () => {
       const longText = 'a'.repeat(500);
 
-      expect(normalizeCompareFieldValue({ kind: 'text', value: longText })).toBe(
-        longText,
-      );
+      expect(
+        normalizeCompareFieldValue({ kind: 'text', value: longText }),
+      ).toBe(longText);
       expect(
         normalizeCompareFieldValue({ kind: 'text', value: `${longText}b` }),
       ).not.toBe(longText);
     });
 
     it('should treat empty strings as missing', () => {
-      expect(normalizeCompareFieldValue({ kind: 'text', value: '' })).toBeNull();
+      expect(
+        normalizeCompareFieldValue({ kind: 'text', value: '' }),
+      ).toBeNull();
     });
   });
 });

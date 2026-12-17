@@ -145,7 +145,9 @@ export const CompareCompaniesDialog = ({
       (fieldToFind) => fieldToFind.name === field.fieldName,
     );
 
-    return isDefined(fieldMetadataItem) ? [{ ...field, fieldMetadataItem }] : [];
+    return isDefined(fieldMetadataItem)
+      ? [{ ...field, fieldMetadataItem }]
+      : [];
   });
 
   const allRows = buildCompareRows({ fields, records });
